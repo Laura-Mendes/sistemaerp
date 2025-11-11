@@ -1,0 +1,132 @@
+{% set current_path = request.path %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informática</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.1/css/boxicons.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- Bloco para adicionar CSS específico de cada página -->
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+<div class="wrapper">
+  {% block navbar %}
+  <nav id="sidebar" class="sidebar d-flex flex-column text-white">
+    <div class="d-flex justify-content-between align-items-center px-3">
+      <img id="logo-img" src="{{ url_for('static', filename='imagens/img-logo/horizontal-branca.png') }}" style="width: 11rem; margin-top: 17px;">
+        <button class="btn mt-3" id="sidebarMinimize">
+          <i class="bi bi-chevron-double-left text-white"></i>
+        </button>
+    </div>
+
+    <ul class="nav nav-pills flex-column mb-auto mt-3">
+  
+<li>
+  <!-- se o usuario clicar no url_for do dashboard ele muda de cor, se nao, fica texto branco -->
+  <a href="{{ url_for('dashboard.dashboard') }}" class="nav-link {% if current_path == url_for('dashboard.dashboard') %}active{% else %}text-white{% endif %}">
+    <img src="{{ url_for('static', filename='imagens/img-icon/dashboard.png') }}" alt="">
+    <span class="menu-text">Dashboard</span>
+  </a>
+</li>
+
+<li>
+  <a href="#" class="nav-link {% if 'clientes' in current_path or 'fornecedores' in current_path or 'produtos' in current_path or 'usuarios' in current_path %}active{% else %}text-white{% endif %}" onclick="toggleSubmenu('submenu-cadastros')">
+    <img src="{{ url_for('static', filename='imagens/img-icon/cadastros.png') }}" alt="">
+    <span class="menu-text">Cadastros</span>
+  </a>
+  <ul id="submenu-cadastros" class="nav flex-column ms-4 {% if 'clientes' in current_path or 'fornecedores' in current_path or 'produtos' in current_path or 'usuarios' in current_path %}{% else %}d-none{% endif %}">
+    <li>
+      <a href="{{ url_for('clientes_bp.listar_clientes') }}" class="nav-link {% if 'clientes' in current_path %}active{% else %}text-white{% endif %}">
+        <img src="{{ url_for('static', filename='imagens/img-icon/clientes.png') }}" alt="">
+        <span class="menu-text">Clientes</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('fornecedores_bp.listar_fornecedores') }}" class="nav-link {% if 'fornecedores' in current_path %}active{% else %}text-white{% endif %}">
+        <img src="{{ url_for('static', filename='imagens/img-icon/fornecedores.png') }}" alt="">
+        <span class="menu-text">Fornecedores</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('produtos_bp.listar_produtos') }}" class="nav-link {% if 'produtos' in current_path %}active{% else %}text-white{% endif %}">
+        <img src="{{ url_for('static', filename='imagens/img-icon/produtos.png') }}" alt="">
+        <span class="menu-text">Produtos</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('usuarios_bp.listar_usuarios') }}" class="nav-link {% if 'usuarios' in current_path %}active{% else %}text-white{% endif %}">
+        <img src="{{ url_for('static', filename='imagens/img-icon/usuarios.png') }}" alt="">
+        <span class="menu-text">Usuários</span>
+      </a>
+    </li>
+  </ul>
+</li>
+
+<li>
+  <a href="{{ url_for('pedidos_bp.pedidos') }}" class="nav-link {% if 'pedidos' in current_path %}active{% else %}text-white{% endif %}">
+    <img src="{{ url_for('static', filename='imagens/img-icon/pedidos.png') }}" alt="">
+    <span class="menu-text">Pedidos</span>
+  </a>
+</li>
+
+<li>
+  <a class="nav-link {% if 'relatorios' in current_path %}active{% else %}text-white{% endif %}">
+    <img src="{{ url_for('static', filename='imagens/img-icon/relatorios.png') }}" alt="">
+    <span class="menu-text">Relatórios</span>
+  </a>
+</li>
+
+<li>
+  <a class="nav-link {% if 'denuncias' in current_path %}active{% else %}text-white{% endif %}">
+    <img src="{{ url_for('static', filename='imagens/img-icon/denuncias.png') }}" alt="">
+    <span class="menu-text">Denúncias</span>
+  </a>
+</li>
+
+<li>
+  <a class="nav-link {% if 'configuracoes' in current_path %}active{% else %}text-white{% endif %}">
+    <img src="{{ url_for('static', filename='imagens/img-icon/configuracoes.png') }}" alt="">
+    <span class="menu-text">Configurações</span>
+  </a>
+</li>
+
+</ul>
+  
+<div class="mt-auto mb-4">
+  <ul class="nav nav-pills flex-column mt-auto">
+    <li><a href="{{ url_for('auth.logout') }}" class="nav-link text-white"><img src="{{ url_for('static', filename='imagens/img-icon/sair.png') }}" alt=""><span class="menu-text">Sair</span></a></li>
+  </ul>
+</div>
+  </nav>
+
+  {% endblock %}  
+
+  <div class="main-content {% block main_content_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+
+    {% block footer %}
+    <footer class="footer">
+      <p class="mt-1" >&copy; 2025 Softmind Technology. Todos os direitos reservados.</p>
+    </footer>
+  {% endblock %}
+    
+  </div>
+</div>
+
+  <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    
+</body>
+</html>
+

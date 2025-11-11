@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+<!-- block title: o título da aba do navegador será "Novo Pedido" ou "Editar Pedido", dependendo se a variável pedido existe. -->
+{% block title %}{{ "Novo Pedido" if not pedido else "Editar Pedido" }}{% endblock %}
+
+{% block content %}
+
+<nav class="navbar" style="background: linear-gradient(90deg, #18152D, #221d3f); padding: 10px 24px;">
+    <a class="navbar-brand" style="color: #fff; font-size: 25px;">Sistema de pedidos</a>
+</nav>
+
+<main class="container-fluid px-4 fade-in">
+
+<br>
+
+<div class="row gx-1 gy-2 p-3 mt-2 border rounded bg-white">
+    <div class="d-flex justify-content-between align-items-start w-100">
+        <h2 class="fs-5 fw-semibold mb-0" style="color: #472D6B;">CADASTRO DE PEDIDO</h2>
+        <h4 class="mb-0">{{ "Novo Pedido" if not pedido else "Editar Pedido" }}</h4>
+    </div>
+    <hr>
+            <div class="card-body">
+                <!-- Formulário Dinâmico, Se for edição, envia para a rota editar_pedido. Se for novo, envia para novo_pedido.-->
+                {% if pedido %}
+                <form method="POST" action="{{ url_for('pedidos_bp.editar_pedido', id=pedido.id) }}">
+                {% else %}
+                <form method="POST" action="{{ url_for('pedidos_bp.novo_pedido') }}">
+                {% endif %}
+
+        <!-- Cliente -->
+        <div class="col-md-6 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="cliente_id" class="form-label">Cliente:</label>
+            <select name="cliente_id" id="cliente_id" class="form-control" style="border-color: #472D6B;" required>
+                <option value="" disabled {% if not pedido %}selected{% endif %}>Selecione o cliente</option>
+                {% for cliente in clientes %}
+                <option value="{{ cliente.id }}" {% if pedido and pedido.cliente_id == cliente.id %}selected{% endif %}>
+                {{ cliente.nome_razao }}
+                </option>
+                {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Produtos -->
+        <div class="col-md-6 d-flex flex-column gap-2 mt-3">
+            <label for="produto_id" class="form-label">Produto:</label>
+            <select name="produto_id" id="produto_id" class="form-control" style="border-color: #472D6B;">
+                <option value="" disabled selected>Selecione um produto</option>
+                {% for produto in produtos %}
+                <option value="{{ produto.id }}" data-preco="{{ produto.preco_venda }}">
+                {{ produto.nome_produto }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+    <!-- Lista de Produtos -->
+    <div class="mb-3">
+        <br>
+        <button type="button" id="btn-add-produto" class="btn btn-outline-primary btn-sm mb-2">
+            <i class="bi bi-plus-circle"></i> Adicionar Produto
+        </button>
+    <table class="table table-bordered align-middle" id="produtos-table">
+        <thead class="table-light">
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Preço Unitário</th>
+                <th>Subtotal</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody id="produtos-body">
+            {% if pedido and itens_selecionados %}
+                {% for produto in produtos %}
+                    {% if produto.id in itens_selecionados %}
+                    <tr>
+                        <td>
+                            <input type="hidden" name="produto_id[]" value="{{ produto.id }}">
+                            {{ produto.nome_produto }}
+                        </td>
+                        <td>
+                            <input type="number" name="quantidade[]" value="{{ itens_selecionados[produto.id] }}" min="1" class="form-control quantidade-input" oninput="atualizaSubtotal(this)">
+                        </td>
+                        <td>R$ <span class="preco">{{ produto.preco_venda | round(2) }}</span></td>
+                        <td>R$ <span class="subtotal">0.00</span></td>
+                        <td>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removerLinha(this)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+
+        <div class="d-flex justify-content-end fs-5 fw-bold mt-3">
+            <label>Total: R$ <span id="total-produtos">0,00</span></label>
+        </div>
+        <div>
+            <label>Frete: R$ <span id="frete">0,00</span></label>
+        </div>
+        <div>
+            <label>Desconto: R$ <span id="desconto">0,00</span></label>
+        </div>
+        <div>
+            <label>Total final: R$ <span id="total-final">0,00</span></label>
+        </div>
+        
+    </div>
+    
+        <!-- Botões -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between mt-4">
+                <button type="submit" class="btn btn-" style="background-color: #472D6B; color: #fff;">
+                    <i class="bi bi-save"></i> {{ "Salvar" if not pedido else "Atualizar" }}
+                </button>
+                <a href="{{ url_for('pedidos_bp.pedidos') }}" class="btn btn-light">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript Dinâmico -->
+<script src="{{ url_for('static', filename='js/pedidos.js') }}"></script>
+
+{% endblock %}

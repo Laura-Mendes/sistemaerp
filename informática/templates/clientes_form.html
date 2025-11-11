@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}{{ "Novo Cliente" if not cliente else "Editar Cliente" }}{% endblock %}
+{% block content %}
+
+<!-- Clientes -->
+<nav class="navbar" style="background: linear-gradient(90deg, #18152D, #221d3f); padding: 10px 24px;">
+      <a class="navbar-brand" style="color: #fff; font-size: 25px;">Sistema de cadastro</a>
+</nav>
+
+<main class="container-fluid px-4 fade-in">
+  
+  <br>
+
+  <div class="row gx-1 gy-2 p-3 mt-2 border rounded bg-white">
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-start w-100">
+      <h2 class="fs-5 fw-semibold mb-0" style="color: #472D6B;">CADASTRO DE CLIENTE</h2>
+      <h4 class="mb-0">{{ "Novo Cliente" if not cliente else "Editar Cliente" }}</h4>
+    </div>
+    <hr>
+
+    <!-- Formulário -->
+     <form method="POST" action="{{ url_for('clientes_bp.salvar' if not cliente else 'clientes_bp.atualizar') }}">
+      {% if cliente %}
+        <input type="hidden" name="id" value="{{ cliente.id }}">
+      {% endif %}
++
+      <div class="row">
+        <!-- Coluna 1 -->
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="tipo_pessoa" class="form-label">Tipo de Pessoa:</label>
+              <select style="border-color: #472D6B;" name="tipo_pessoa" class="form-control" required>
+                <option value="fisica" {% if cliente and cliente.tipo_pessoa == 'fisica' %}selected{% endif %}>Física</option>
+                <option value="juridica" {% if cliente and cliente.tipo_pessoa == 'juridica' %}selected{% endif %}>Jurídica</option>
+              </select>
+          </div>
+          <div>
+            <label for="cpf_cnpj" class="form-label">CPF / CNPJ:</label>
+            <input style="border-color: #472D6B;" type="text" name="cpf_cnpj" placeholder="999.999.999-99 ou 99.999.999/9999-99" id="cpf_cnpj" value="{{ cliente.cpf_cnpj if cliente else '' }}" class="form-control" required>
+          </div>
+          <div>
+            <label for="telefone" class="form-label">Telefone:</label>
+            <input style="border-color: #472D6B;" type="tel" name="telefone" id="telefone" placeholder="(99) 99999-9999" value="{{ cliente.telefone if cliente else '' }}" class="form-control" required>
+          </div>
+        </div>
+
+        <!-- Coluna 2 -->
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="abertura_nascimento" class="form-label">Data de Abertura / Nascimento:</label>
+            <input style="border-color: #472D6B;" type="date" name="abertura_nascimento" id="abertura_nascimento" value="{{ cliente.abertura_nascimento if cliente else '' }}" class="form-control" required>
+          </div>
+          <div>
+            <label for="email" class="form-label">E-mail:</label>
+            <input style="border-color: #472D6B;" type="email" name="email" id="email" value="{{ cliente.email if cliente else '' }}" class="form-control" required>
+          </div>
+          <div>
+            <label for="nome_razao" class="form-label">Nome / Razão Social:</label>
+            <input style="border-color: #472D6B;" type="text" name="nome_razao" id="nome_razao" value="{{ cliente.nome_razao if cliente else '' }}" class="form-control" required>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="fs-6 mb-0 mt-4 mb-4" style="color: #472D6B;">Endereço</h4>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="logradouro" class="form-label">Logradouro:</label>
+            <input style="border-color: #472D6B;" type="text" name="logradouro" id="logradouro" class="form-control" placeholder="Rua das Laranjeiras" value="{{ cliente.logradouro if cliente else '' }}" required>
+          </div>
+          <div>
+            <label for="bairro" class="form-label">Bairro:</label>
+            <input style="border-color: #472D6B;" type="text" name="bairro" id="bairro" class="form-control" placeholder="Centro" value="{{ cliente.bairro if cliente else '' }}" required>
+        </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="cidade" class="form-label">Cidade:</label>
+            <input style="border-color: #472D6B;" type="text" name="cidade" id="cidade" class="form-control" placeholder="Santo André" value="{{ cliente.cidade if cliente else '' }}" required>
+          </div>
+          <div>
+            <label for="estado" class="form-label">Estado:</label>
+            <input style="border-color: #472D6B;" type="text" name="estado" id="estado" class="form-control" placeholder="SP" value="{{ cliente.estado if cliente else '' }}" required>
+          </div>
+          </div>
+        
+      </div>
+
+      <!-- Botões -->
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-" style="background-color: #472D6B; color: #fff;">
+            <i class="bi bi-save me-2"></i>Salvar
+          </button>
+
+          {% if not cliente %}
+            <button type="reset" class="btn btn-dark">
+              <i class="bi bi-x-circle me-2"></i>Cancelar
+            </button>
+          {% endif %}
+        </div>
+
+  <a href="{{ url_for('clientes_bp.listar_clientes') }}" class="btn btn-light">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</form>
+</div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}{{ "Novo Produto" if not produto else "Editar Produto" }}{% endblock %}
+{% block content %}
+
+<nav class="navbar" style="background: linear-gradient(90deg, #18152D, #221d3f); padding: 10px 24px;">
+    <a class="navbar-brand" style="color: #fff; font-size: 25px;">Sistema de cadastro</a>
+</nav>
+
+<main class="container-fluid px-4 fade-in">
+  
+<br>
+
+<div class="row gx-1 gy-2 p-3 mt-2 border rounded bg-white">
+    <div class="d-flex justify-content-between align-items-start w-100">
+      <h2 class="fs-5 fw-semibold mb-0" style="color: #472D6B;">CADASTRO DE PRODUTO</h2>
+      <h4 class="mb-0">{{ "Novo Produto" if not produto else "Editar Produto" }}</h4>
+    </div>
+    <hr>
+
+    <!-- Formulário para NOVO produto -->
+     <!-- Apague o segundo <form> e mantenha um único form com enctype -->
+    <form method="POST" action="{{ url_for('produtos_bp.salvar' if not produto else 'produtos_bp.atualizar') }}" enctype="multipart/form-data">
+      {% if produto %}
+        <input type="hidden" name="id" value="{{ produto.id }}">
+      {% endif %}
+
+      <div class="row">
+        <div class="col-12 mt-3">
+          <div>
+            <label for="codigo" class="form-label">Código:</label>
+            <input style="border-color: #472D6B;" type="text" name="codigo" id="codigo" class="form-control" value="{{ produto.codigo if produto else '' }}" required>
+          </div>
+          <div>
+            <label for="nome_produto" class="form-label">Nome:</label>
+            <input style="border-color: #472D6B;" type="text" name="nome_produto" id="nome_produto" class="form-control" value="{{ produto.nome_produto if produto else '' }}" required>
+          </div>
+        </div>
+        <h4 class="fs-6 mb-0 mt-4 mb-4" style="color: #472D6B;">Informações diversas</h4>
+        <!-- Coluna 2 -->
+        <div class="col-md-3 d-flex flex-column gap-2">
+          <div>
+            <label for="categoria" class="form-label">Categoria:</label>
+            <select style="border-color: #472D6B;" name="categoria" class="form-control" required>
+                      <option value="hardware">Hardware</option>
+                      <option value="perifericos">Periféricos</option>
+                      <option value="computadores">Computadores</option>
+                      <option value="celular_smartphone">Celular & Smartphone</option>
+                      <option value="tv">TV</option>
+                      <option value="games">Games</option>
+                      <option value="audio">Áudio</option>
+                      <option value="projetores">Projetores</option>
+                      <option value="escritorios">Escritórios</option>
+                      <option value="casa_inteligente">Casa Inteligente</option>
+                      <option value="tablets_iPads_e-readers">Tablets, iPads e E-readers</option>
+                      <option value="cameras_drones">Câmeras e Drones</option>
+                      <option value="energia">Energia</option>
+                      <option value="conectividade">Conectividade</option>
+                      <option value="seguranca">Segurança</option>
+                      <option value="automacao">Automação</option>
+                      <option value="robotica">Robótica</option>
+                      <option value="telefonia_fixa">Telefonia fixa</option>
+                  </select>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2">
+          <div>
+            <label for="preco_venda" class="form-label">Preço de venda:</label>
+            <input style="border-color: #472D6B;" type="number" step="0.01" name="preco_venda" id="preco_venda" class="form-control" placeholder="Ex: 199.90" value="{{ produto.preco_venda if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2">
+          <div>
+            <label for="estoque" class="form-label">Quant. em estoque:</label>
+            <input style="border-color: #472D6B;" type="number" name="estoque" id="estoque" class="form-control" placeholder="Ex: 45" value="{{ produto.estoque if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2">
+          <div>
+            <label for="estoque_minimo" class="form-label">Estoque mínimo:</label>
+            <input style="border-color: #472D6B;" type="number" name="estoque_minimo" id="estoque_minimo" class="form-control" placeholder="Ex: 10" value="{{ produto.estoque_minimo if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="fornecedor" class="form-label">Fornecedor vinculado:</label>
+            <select name="fornecedor" id="fornecedor" class="form-control" style="border-color: #472D6B;" required>
+              <option value="" disabled {{ '' if produto else 'selected' }}>Selecione o fornecedor</option>
+                {% for fornecedor in fornecedores %}
+                  <option value="{{ fornecedor.nome_fornecedor }}" 
+                    {% if produto and produto.fornecedor == fornecedor.nome_fornecedor %}selected{% endif %}>
+                  {{ fornecedor.nome_fornecedor }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="marca" class="form-label">Marca:</label>
+            <input style="border-color: #472D6B;" type="text" name="marca" id="marca" class="form-control" placeholder="Ex: Samsung" value="{{ produto.marca if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="modelo" class="form-label">Modelo:</label>
+            <input style="border-color: #472D6B;" type="text" name="modelo" id="modelo" class="form-control" placeholder="Ex: Galaxy S21" value="{{ produto.modelo if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="garantia" class="form-label">Garantia:</label>
+            <input style="border-color: #472D6B;" type="text" name="garantia" id="garantia" class="form-control" placeholder="Ex: 12 meses" value="{{ produto.garantia if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="compatibilidade" class="form-label">Compatibilidade:</label>
+            <input style="border-color: #472D6B;" type="text" name="compatibilidade" id="compatibilidade" class="form-control" placeholder="Ex: iPhone 11, iPhone 12..." value="{{ produto.compatibilidade if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="peso" class="form-label">Peso:</label>
+            <input style="border-color: #472D6B;" type="text" name="peso" id="peso" class="form-control" placeholder="Ex: 1,2 kg" value="{{ produto.peso if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="voltagem" class="form-label">Voltagem:</label>
+            <input style="border-color: #472D6B;" type="text" name="voltagem" id="voltagem" class="form-control" placeholder="Ex: Bivolt, 110V, 220V" value="{{ produto.voltagem if produto else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column gap-2 mt-3">
+          <div>
+            <label for="descricao" class="form-label">Descrição:</label>
+            <input style="border-color: #472D6B;" type="text" name="descricao" id="descricao" class="form-control" value="{{ produto.descricao if produto else '' }}" required>
+          </div>
+        </div>
+        <div class="col-md-6 d-flex flex-column gap-2 mt-3">
+          <div class="mb-3">
+            <label for="imagem" class="form-label">Imagem do Produto</label>
+            <input style="border-color: #472D6B;" type="file" class="form-control" name="imagem" id="imagem" accept="image/*">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botões -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-" style="background-color: #472D6B; color: #fff;">
+            <i class="bi bi-save me-2"></i>Salvar
+        </button>
+
+    {% if not produto %}
+    <button type="reset" class="btn btn-dark">
+      <i class="bi bi-x-circle me-2"></i>Cancelar
+    </button>
+    {% endif %}
+  </div>
+
+  <a href="{{ url_for('produtos_bp.listar_produtos') }}" class="btn btn-light">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</div>
+    </form>
+</div>
+</main>
+
+{% endblock %}

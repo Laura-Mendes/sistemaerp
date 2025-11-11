@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ "Novo Fornecedor" if not fornecedor else "Editar Fornecedor" }}{% endblock %}
+{% block content %}
+<nav class="navbar" style="background: linear-gradient(90deg, #18152D, #221d3f); padding: 10px 24px;">
+    <a class="navbar-brand" style="color: #fff; font-size: 25px;">Sistema de cadastro</a>
+</nav>
+
+<main class="container-fluid px-4 fade-in">
+
+<br>
+
+<div class="row gx-1 gy-2 p-3 mt-2 border rounded bg-white">
+    <div class="d-flex justify-content-between align-items-start w-100">
+        <h2 class="fs-5 fw-semibold mb-0" style="color: #472D6B;">CADASTRO DE FORNECEDOR</h2>
+        <h4 class="mb-0">{{ "Novo Fornecedor" if not fornecedor else "Editar Fornecedor" }}</h4>
+    </div>
+    <hr>
+
+    <!-- Formulário para NOVO fornecedor -->
+     <form method="POST" action="{{ url_for('fornecedores_bp.salvar' if not fornecedor else 'fornecedores_bp.atualizar') }}">
+      {% if fornecedor %}
+        <input type="hidden" name="id" value="{{ fornecedor.id }}">
+      {% endif %}
+ 
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="nome_fornecedor" class="form-label">Nome Fornecedor:</label>
+            <input style="border-color: #472D6B;" type="text" name="nome_fornecedor" id="nome_fornecedor" class="form-control" value="{{ fornecedor.nome_fornecedor if fornecedor else '' }}" required>
+          </div>
+          <div>
+            <label for="cnpj" class="form-label">CNPJ:</label>
+            <input style="border-color: #472D6B;" type="text" name="cnpj" id="cnpj" class="form-control" placeholder="99.999.999/9999-99" value="{{ fornecedor.cnpj if fornecedor else '' }}" required>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="telefone" class="form-label">Telefone:</label>
+            <input style="border-color: #472D6B;" type="tel" name="telefone" id="telefone" class="form-control" placeholder="(99) 99999-9999" value="{{ fornecedor.telefone if fornecedor else '' }}" required>
+          </div>
+          <div>
+            <label for="email" class="form-label">E-mail:</label>
+            <input style="border-color: #472D6B;" type="email" name="email" id="email" class="form-control" value="{{ fornecedor.email if fornecedor else '' }}" required>
+          </div>
+          </div>
+
+          <div class="col-12 mt-2">
+          <div>
+            <label for="razao_social" class="form-label">Razão Social:</label>
+            <input style="border-color: #472D6B;" type="text" name="razao_social" id="razao_social" class="form-control" value="{{ cliente.razao_social if cliente else '' }}" class="form-control" required>
+          </div>
+        </div>
+        
+      </div>
+
+      <h4 class="fs-6 mb-0 mt-4 mb-4" style="color: #472D6B;">Endereço</h4>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="logradouro" class="form-label">Logradouro:</label>
+            <input style="border-color: #472D6B;" type="text" name="logradouro" id="logradouro" class="form-control" placeholder="Rua das Laranjeiras" value="{{ fornecedor.logradouro if fornecedor else '' }}" required>
+          </div>
+          <div>
+            <label for="bairro" class="form-label">Bairro:</label>
+            <input style="border-color: #472D6B;" type="text" name="bairro" id="bairro" class="form-control" placeholder="Centro" value="{{ fornecedor.bairro if fornecedor else '' }}" required>
+        </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column gap-2">
+          <div>
+            <label for="cidade" class="form-label">Cidade:</label>
+            <input style="border-color: #472D6B;" type="text" name="cidade" id="cidade" class="form-control" placeholder="Santo André" value="{{ fornecedor.cidade if fornecedor else '' }}" required>
+          </div>
+          <div>
+            <label for="estado" class="form-label">Estado:</label>
+            <input style="border-color: #472D6B;" type="text" name="estado" id="estado" class="form-control" placeholder="SP" value="{{ fornecedor.estado if fornecedor else '' }}" required>
+          </div>
+          </div>
+        
+      </div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-" style="background-color: #472D6B; color: #fff;">
+      <i class="bi bi-save me-2"></i>Salvar
+    </button>
+
+    {% if not fornecedor %}
+    <button type="reset" class="btn btn-dark">
+      <i class="bi bi-x-circle me-2"></i>Cancelar
+    </button>
+    {% endif %}
+  </div>
+
+  <a href="{{ url_for('fornecedores_bp.listar_fornecedores') }}" class="btn btn-light">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</div>
+
+      </form>
+  </div>
+
+  </main>
+
+
+  {% endblock %}

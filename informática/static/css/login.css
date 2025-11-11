@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    font-family: "Poppins";  
+}
+
+body {
+    background-image: url('../imagens/1-fundo.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+}
+  
+.login-container {
+  min-height: 100vh;
+  padding: 20px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 1000px;
+  background: #fff;
+  border-radius: 25px;
+  margin: 0 auto;
+}
+  
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2C2B2B;
+}
+  
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    z-index: 2;
+  }
+  
+  .custom-input {
+    padding-left: 2.5rem;
+    border-radius: 20px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    height: 45px;
+  }
+  
+  .btn-login {
+    background-color: #472D6B;
+    color: #fff;
+    border-radius: 25px;
+    padding: 10px 0;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  
+  .btn-login:hover {
+    background-color: #221F3B;
+    color: #fff;
+  }
+  
+  .login-right {
+    background-image: url('../imagens/2-fundo.PNG');
+    position: relative;
+  }
+  
+  .login-right::before,
+  .login-right::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.05);
+    transform: rotate(45deg);
+    border-radius: 50px;
+  }
+  
+  .login-right::before {
+    width: 300px;
+    height: 100px;
+    top: 50px;
+    left: -50px;
+  }
+  
+  .login-right::after {
+    width: 300px;
+    height: 100px;
+    bottom: 50px;
+    right: -50px;
+  }
+  
+  /* Responsivo */
+ @media (max-width: 767px) {
+  .login-card {
+    padding: 20px;
+  }
+
+  .login-left {
+    padding: 20px !important;
+  }
+
+  .custom-input {
+    font-size: 0.95rem;
+  }
+
+  .login-title {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav .nav-link {
+    padding: 5px 0;
+  }
+}
+  
+  .brand-logo {
+    width: 190px;
+    height: auto;
+  }
+  
